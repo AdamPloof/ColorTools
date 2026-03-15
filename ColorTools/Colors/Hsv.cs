@@ -2,13 +2,23 @@ using System;
 
 namespace ColorTools.Colors;
 
+/// <summary>
+/// Represents a color using hue, saturation, and value components.
+/// </summary>
 public class Hsv : IColor {
     private double _hue;
     private double _saturation;
     private double _value;
 
+    /// <summary>
+    /// Initializes a new HSV color.
+    /// </summary>
     public Hsv() {}
 
+    /// <summary>
+    /// Initializes a new HSV color from an RGB color.
+    /// </summary>
+    /// <param name="rgb">The RGB color to convert.</param>
     public Hsv(Rgb rgb) {
         double r = rgb.Red / 255.0;
         double g = rgb.Green / 255.0;
@@ -59,6 +69,9 @@ public class Hsv : IColor {
         Value = v;
     }
 
+    /// <summary>
+    /// Gets or sets the hue component, from 0 to 360.
+    /// </summary>
     public double Hue {
         get => _hue;
         set {
@@ -70,6 +83,9 @@ public class Hsv : IColor {
         }
     }
 
+    /// <summary>
+    /// Gets or sets the saturation component, from 0 to 1.
+    /// </summary>
     public double Saturation {
         get => _saturation;
         set {
@@ -81,6 +97,9 @@ public class Hsv : IColor {
         }
     }
 
+    /// <summary>
+    /// Gets or sets the value component, from 0 to 1.
+    /// </summary>
     public double Value {
         get => _value;
         set {
@@ -92,10 +111,18 @@ public class Hsv : IColor {
         }
     }
 
+    /// <summary>
+    /// Returns the color formatted as an HSV tuple.
+    /// </summary>
+    /// <returns>The color in <c>(h, s, v)</c> format.</returns>
     public override string ToString() {
         return $"({_hue}, {_saturation}, {_value})";
     }
 
+    /// <summary>
+    /// Converts the color to a hexadecimal RGB string.
+    /// </summary>
+    /// <returns>The color in <c>#RRGGBB</c> format.</returns>
     public string ToHex() {
         Rgb rgb = new Rgb(this);
         return rgb.ToHex();

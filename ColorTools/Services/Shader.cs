@@ -1,6 +1,7 @@
 using System;
 
 using ColorTools.Colors;
+using ColorTools.Helpers;
 
 namespace ColorTools.Services;
 
@@ -29,8 +30,8 @@ public static class Shader {
         double hue = hsv.Hue;
         double saturation = hsv.Saturation * (1 - t);
         double value = hsv.Value + (1 - hsv.Value) * Math.Log(1 + t * (rate - 1), rate);
-        saturation = Math.Clamp(saturation, 0, 1);
-        value = Math.Clamp(value, 0, 1);
+        saturation = Numeric.Clamp(saturation, 0, 1);
+        value = Numeric.Clamp(value, 0, 1);
 
         // Set Hue to 0.0 for pure white and pure black for consistency
         if (saturation == 0.0 && value == 1.0) {

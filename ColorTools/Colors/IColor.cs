@@ -2,6 +2,9 @@ using System;
 
 namespace ColorTools.Colors;
 
+/// <summary>
+/// Defines behavior shared by color value types in the library.
+/// </summary>
 public interface IColor {
     /// <summary>
     /// Return the string representation of the color
