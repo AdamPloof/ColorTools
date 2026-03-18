@@ -2,13 +2,34 @@ using System;
 
 namespace ColorTools.Colors;
 
+/// <summary>
+/// Represents a color using red, green, and blue channels.
+/// </summary>
 public class Rgb : IColor {
+    /// <summary>
+    /// Gets or sets the red channel.
+    /// </summary>
     public byte Red { get; set; }
+
+    /// <summary>
+    /// Gets or sets the green channel.
+    /// </summary>
     public byte Green { get; set; }
+
+    /// <summary>
+    /// Gets or sets the blue channel.
+    /// </summary>
     public byte Blue { get; set; }
 
+    /// <summary>
+    /// Initializes a new RGB color.
+    /// </summary>
     public Rgb() {}
 
+    /// <summary>
+    /// Initializes a new RGB color from an HSV color.
+    /// </summary>
+    /// <param name="hsv">The HSV color to convert.</param>
     public Rgb(Hsv hsv) {
         double h = hsv.Hue;
         double s = hsv.Saturation;
@@ -52,10 +73,18 @@ public class Rgb : IColor {
         Blue = (byte)((b1 + m) * 255);
     }
 
+    /// <summary>
+    /// Returns the color formatted as an RGB tuple.
+    /// </summary>
+    /// <returns>The color in <c>(r, g, b)</c> format.</returns>
     public override string ToString() {
         return $"({Red}, {Green}, {Blue})";
     }
 
+    /// <summary>
+    /// Converts the color to a hexadecimal RGB string.
+    /// </summary>
+    /// <returns>The color in <c>#RRGGBB</c> format.</returns>
     public string ToHex() {
         string xR = Red.ToString("X2");
         string xG = Green.ToString("X2");
